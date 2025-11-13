@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>智慧股票 - 智能证券分析系统</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <script src="/static/js/main.js" defer></script>
+</head>
+
+<body>
+  <!-- 顶部标题与Logo -->
+  <header class="header">
+    <div class="brand">
+      <div class="logo-container">
+        <img src="/static/img/logo.png" alt="智慧股票 Logo" class="logo">
+        <div class="brand-text">
+          <h1>智慧股票</h1>
+          <p>基于AI的股票预测与聚类分析平台</p>
+        </div>
+      </div>
+    </div>
+    <div class="controls">
+      <input type="text" id="stockCode" placeholder="输入股票代码，如：000063 或 sz.000063">
+      <button onclick="predictStock()">🔮 预测股票</button>
+      <div class="switch">
+        <span>沪深A股 2025-01-01 至今</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="main-grid">
+      <!-- K线图卡片 -->
+      <div class="card">
+        <div class="head">
+          <h3>📊 K线图分析</h3>
+          <span id="currentPrice">--</span>
+        </div>
+        <div id="klineChart" class="kline"></div>
+      </div>
+
+      <!-- 预测结果卡片 -->
+      <div class="card">
+        <div class="head">
+          <h3>🔮 未来3日预测</h3>
+          <span id="stockCodeDisplay">--</span>
+        </div>
+        <div id="predChart" class="cmp"></div>
+        <div class="pred-list" id="predList"></div>
+        <div class="comment" id="llmAnalysis">
+          点击预测按钮获取AI分析报告...
+        </div>
+      </div>
+
+      <!-- 聚类分析卡片 -->
+      <div class="card">
+        <div class="head">
+          <h3>📈 股票聚类分析</h3>
+          <button onclick="loadClusters()" style="font-size:12px;padding:6px 10px;">刷新聚类</button>
+        </div>
+        <div id="clusterSummary"></div>
+        <div class="comment">
+          基于技术指标特征，使用K-means算法对沪深A股进行聚类分析
+        </div>
+      </div>
+
+      <!-- 类别详情卡片 -->
+      <div class="card">
+        <div class="head">
+          <h3>🔍 类别详情</h3>
+          <span id="selectedCluster">未选择</span>
+        </div>
+        <div id="clusterDetail" class="cluster-detail">
+          点击左侧聚类结果中的"查看代表股票"
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <!-- 系统信息面板 -->
+      <div class="panel">
+        <h3>📋 系统信息</h3>
+        <p><strong>系统名称:</strong> 智慧股票</p>
+        <p><strong>模型架构:</strong> Transformer时间序列</p>
+        <p><strong>预测长度:</strong> 未来3个交易日</p>
+        <p><strong>数据范围:</strong> 2025-01-01 至今</p>
+        <p><strong>股票范围:</strong> sh.000001-sh.001366 和 sz.000001-sz.001366</p>
+        <p><strong>更新日期:</strong> <span id="updateDate">--</span></p>
+      </div>
+
+      <!-- 技术指标面板 -->
+      <div class="panel">
+        <h3>🔧 技术特征</h3>
+        <p>• RSI相对强弱指数</p>
+        <p>• 布林带宽度分析</p>
+        <p>• 移动平均线组合</p>
+        <p>• 成交量趋势分析</p>
+        <p>• 收益率统计特征</p>
+        <p>• 价格波动率分析</p>
+      </div>
+
+      <!-- 聚类统计面板 -->
+      <div class="panel">
+        <h3>📊 聚类统计</h3>
+        <div id="clusterStats">加载中...</div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 智慧股票 | 智能证券分析平台 - 华东理工大学 大数据分析与可视化课程设计</p>
+  </footer>
+
+  <script>
+    // 设置更新日期
+    document.getElementById('updateDate').textContent = new Date().toLocaleDateString();
+
+    // 回车键触发预测
+    document.getElementById('stockCode').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') predictStock();
+    });
+
+    // 页面加载时初始化
+    document.addEventListener('DOMContentLoaded', function() {
+      loadClusters();
+    });
+  </script>
+</body>
+</html>
